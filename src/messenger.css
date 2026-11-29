@@ -1,0 +1,49 @@
+/* Hanuman's Advance Messenger Tracker (Bharata Alert) */
+:root { --saffron: #ff9d3c; }
+
+/* Map: Hanuman's radar blip */
+.hanuman-blip { position: relative; }
+.hanuman-blip .dot { position: absolute; inset: 4px; border-radius: 50%; background: #ffd08a; box-shadow: 0 0 0 2px var(--saffron), 0 0 14px 4px #ff9d3caa; }
+.hanuman-blip .ping { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--saffron); animation: radar-ping 1.6s ease-out infinite; }
+.hanuman-blip.streaking .dot { box-shadow: 0 0 0 2px var(--saffron), 0 0 22px 8px #ff9d3ccc; }
+.hanuman-blip.streaking .ping { animation-duration: .7s; }
+.messenger-pin span { display: block; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--saffron); background: #17262e; }
+.leaflet-tooltip.hanuman-label, .leaflet-tooltip.messenger-label { color: #ffc27a; }
+.leaflet-tooltip.hanuman-label { font-weight: 600; }
+/* The Vimana hovers at Prayagraj while Hanuman runs ahead. */
+.vimana.hovering > div { animation: hover-bob 2.4s ease-in-out infinite; box-shadow: 0 0 0 9px #e6bf7520, 0 0 0 18px #e6bf7512, 0 0 35px #e6bf7560; }
+.map-key.split { width: max-content; }
+.map-key .messenger-key { display: block; margin-top: 9px; color: #ffc27a; white-space: nowrap; }
+.map-key .messenger-key i { display: inline-block; width: 22px; border-top: 2px dotted var(--saffron); margin-right: 7px; vertical-align: middle; }
+
+@keyframes radar-ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes hover-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* Flight panel: Bharata Alert card */
+.bharata-alert { margin-top: 18px; padding: 16px; border: 1px solid #6e4a26; border-radius: 4px; background: #24231f; }
+.bharata-alert .eyebrow { color: #ffc27a; margin-bottom: 10px; }
+.bharata-alert p { font-size: 11px; line-height: 1.65; color: var(--muted); margin: 10px 0 0; }
+.alert-state { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 1.5px; color: #f1e6d2; font-weight: 600; }
+.alert-dot { width: 8px; height: 8px; border-radius: 50%; background: #6d7b80; flex-shrink: 0; }
+.en-route .alert-dot { background: var(--saffron); box-shadow: 0 0 8px var(--saffron); animation: alert-blink 1s steps(2, start) infinite; }
+.delivered .alert-dot, .home .alert-dot { background: #8fd18f; box-shadow: 0 0 8px #8fd18f88; }
+.bharata-alert.en-route { border-color: var(--saffron); }
+.alert-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.alert-metrics span { display: block; font-size: 8px; letter-spacing: 1.3px; color: var(--muted); margin-bottom: 5px; }
+.alert-metrics b { display: block; font-size: 15px; color: #ffc27a; font-weight: 500; }
+.alert-metrics i { font-style: normal; font-size: 10px; }
+.alert-metrics small { display: block; font-size: 9px; color: var(--muted); margin-top: 3px; }
+.alert-story { margin-top: 14px; min-height: 40px; padding: 8px 14px; background: transparent; color: #ffc27a; border: 1px solid #a0703a; border-radius: 3px; font: inherit; font-size: 11px; cursor: pointer; }
+.alert-story:hover { background: #ff9d3c1a; }
+@keyframes alert-blink { to { opacity: .25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hanuman-blip .ping, .vimana.hovering > div, .en-route .alert-dot { animation: none; }
+}
+@media (max-width: 650px) {
+  .map-key.split small { display: none; }
+  .bharata-alert p { font-size: 13px; }
+  .alert-metrics span { font-size: 11px; letter-spacing: 1px; }
+  .alert-metrics small { font-size: 11px; }
+  .alert-story { width: 100%; min-height: 44px; font-size: 14px; }
+}
