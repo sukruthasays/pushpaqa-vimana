@@ -10,12 +10,15 @@ test('unconfigured community counter is explicitly local', () => {
   assert.match(html, /Light a diya/);
 });
 
-test('sitar music is opt-in with volume control and no streaming embed', () => {
+test('sitar music is opt-in: no SoundCloud embed until play is pressed', () => {
   const html = renderToStaticMarkup(<Soundscape terrain="Ocean crossing" quiet={false} />);
   assert.match(html, /aria-pressed="false"/);
   assert.match(html, /Play sitar music/);
   assert.doesNotMatch(html, /<iframe/);
   assert.match(html, /Sitar music volume/);
+  assert.match(html, /Shiv Kailash \(Live in Mumbai\)/);
+  assert.match(html, /Rishab Rikhiram Sharma/);
+  assert.match(html, /href="https:\/\/soundcloud\.com\/rishabsmusic\/shiv-kailash-live-in-mumbai-rishab-rikhiram-sharma"/);
 });
 
 test('narration requires an explicit click and identifies paraphrased content', () => {

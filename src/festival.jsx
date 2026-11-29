@@ -1,35 +1,61 @@
 import { useEffect, useRef, useState } from 'react';
-import { startSitar } from './sitar.js';
 
+export const TRACK = {
+  title: 'Shiv Kailash (Live in Mumbai)',
+  artist: 'Rishab Rikhiram Sharma',
+  url: 'https://soundcloud.com/rishabsmusic/shiv-kailash-live-in-mumbai-rishab-rikhiram-sharma',
+};
+const embedUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(TRACK.url)}&auto_play=true&visual=false&show_comments=false&show_reposts=false&show_teaser=false&hide_related=true`;
+
+let widgetApi;
+function loadWidgetApi() {
+  if (window.SC?.Widget) return Promise.resolve(window.SC);
+  widgetApi ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://w.soundcloud.com/player/api.js';
+    script.onload = () => window.SC?.Widget ? resolve(window.SC) : reject(new Error('SoundCloud unavailable'));
+    script.onerror = () => { widgetApi = undefined; script.remove(); reject(new Error('SoundCloud unavailable')); };
+    document.head.append(script);
+  });
+  return widgetApi;
+}
+
+// The SoundCloud player is only embedded after the visitor opts in.
 export function Soundscape({ quiet = false }) {
   const [enabled, setEnabled] = useState(false);
   const [volume, setVolume] = useState(25);
+  const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [error, setError] = useState('');
-  const context = useRef(null);
-  const music = useRef(null);
+  const frame = useRef(null);
+  const widget = useRef(null);
   useEffect(() => {
-    if (!enabled || quiet) return;
-    const player = startSitar(context.current, 0);
-    music.current = player;
-    return () => { player.stop(); music.current = null; };
-  }, [enabled, quiet]);
-  useEffect(() => { music.current?.setVolume(volume / 100); }, [volume, enabled, quiet]);
-  useEffect(() => () => { context.current?.close(); }, []);
-  async function toggle() {
-    if (enabled) { setEnabled(false); return; }
-    try {
-      const Audio = window.AudioContext || window.webkitAudioContext;
-      if (!Audio) throw new Error('Audio unavailable');
-      if (!context.current || context.current.state === 'closed') context.current = new Audio();
-      await context.current.resume();
-      setError(''); setEnabled(true);
-    } catch { setError('Music is unavailable in this browser.'); }
-  }
+    if (!enabled) return;
+    let active = true;
+    loadWidgetApi().then(SC => {
+      if (!active || !frame.current) return;
+      const player = SC.Widget(frame.current);
+      widget.current = player;
+      player.bind(SC.Widget.Events.READY, () => { if (active) setReady(true); });
+      player.bind(SC.Widget.Events.PLAY, () => { if (active) setPlaying(true); });
+      player.bind(SC.Widget.Events.PAUSE, () => { if (active) setPlaying(false); });
+      player.bind(SC.Widget.Events.FINISH, () => { if (active) setPlaying(false); });
+    }).catch(() => { if (active) { setError('SoundCloud could not load. Please try again later.'); setEnabled(false); } });
+    return () => { active = false; widget.current?.pause(); widget.current = null; setReady(false); setPlaying(false); };
+  }, [enabled]);
+  useEffect(() => { if (ready) widget.current?.setVolume(volume); }, [volume, ready]);
+  useEffect(() => {
+    if (!ready) return;
+    if (quiet) widget.current?.pause(); else widget.current?.play();
+  }, [quiet, ready]);
+  function toggle() { setError(''); setEnabled(value => !value); }
+  const status = error || (enabled && quiet ? 'Music paused for story.' : enabled && ready && !playing ? 'If the track does not start, press play in the SoundCloud player.' : '');
   return <div className="soundscape">
     <button aria-pressed={enabled} onClick={toggle}>{enabled ? 'Stop sitar music' : 'Play sitar music'}</button>
     <label>Volume <input aria-label="Sitar music volume" type="range" min="0" max="100" value={volume} onChange={event => setVolume(Number(event.target.value))} /></label>
-    <small>Original synthesized sitar-inspired melody and drone. No streaming account needed. Pauses while story cards are open.</small>
-    <small role="status">{error || (enabled && quiet ? 'Music paused for story.' : '')}</small>
+    {enabled && <iframe ref={frame} className="soundcloud-player" title={`${TRACK.title} by ${TRACK.artist} on SoundCloud`} src={embedUrl} height="166" allow="autoplay; encrypted-media" loading="eager" />}
+    <small><a href={TRACK.url} target="_blank" rel="noreferrer">{TRACK.title}</a> · {TRACK.artist}, via SoundCloud. Loads from SoundCloud only after you press play. Pauses while story cards are open.</small>
+    <small role="status">{status}</small>
   </div>;
 }
 
