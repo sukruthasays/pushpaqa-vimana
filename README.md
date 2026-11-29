@@ -33,7 +33,7 @@ npm run preview
 
 ## Interpretation and sources
 
-The departure and return-flight recollections are inspired by the Yuddha Kanda; other stories draw on the Ayodhya, Aranya, and Kishkindha Kandas. Read the text and translations at https://www.valmikiramayan.net/ (chapter numbering varies between editions).
+The departure and return-flight recollections are inspired by the Yuddha Kanda; other stories draw on the Ayodhya, Aranya, and Kishkindha Kandas. Learn more about the epic at https://en.wikipedia.org/wiki/Ramayana (chapter numbering varies between editions of the text).
 
 Modern place identifications are traditional and sometimes contested. The Colombo departure pin is illustrative, not a claimed identification of Ravana's capital. Straight segments connect waypoints; this is not a reconstruction of an exact historical flight path. Deepavali's association with Rama's homecoming is a later living tradition, not a festival date stated for this journey in Valmiki's text. Stretching the flight from Dussehra sunrise to Diwali sunset is a creative festival schedule, not a duration asserted by the epic.
 

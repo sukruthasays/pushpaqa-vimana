@@ -106,7 +106,7 @@ function Story({ index, onClose }) {
     <p className="eyebrow">RAMA'S SIGHTSEEING · {stop?.region}</p><h2 id="story-title">{stop?.name}</h2>
     {stop && <Narration key={index} text={`${stop.name}. ${stop.story} ${stop.culture}`} />}<p>{stop?.story}</p>
     <h3>A sense of place</h3><p>{stop?.culture}</p><p className="source-note">Story reference: {stop?.source}</p>
-    <a href="https://www.valmikiramayan.net/" target="_blank" rel="noreferrer">Read the epic ↗</a>
+    <a href="https://en.wikipedia.org/wiki/Ramayana" target="_blank" rel="noreferrer">About the epic ↗</a>
   </dialog>;
 }
 
@@ -183,7 +183,7 @@ function App() {
         onMode={changeMode}
         onPlay={() => { resetMilestones(); setMode('replay'); if (mode === 'live' || replay >= 1) setReplay(0); setPlaying(!playing); }} />
       <section id="journey" className="journey"><div className="section-heading"><div><p className="eyebrow">A ROUTE WOVEN WITH STORIES</p><h2>Seven stops. One homecoming.</h2></div><p>Select a stop to discover its story.</p></div><ol id="stops">{stops.map((stop, i) => <li key={stop.name} className={[progress >= fractions[i] ? 'visited' : '', (arrived ? i === stops.length - 1 : i === leg) ? 'current' : ''].join(' ')}><button onClick={() => setStory(i)}><span className="stop-number">{String(i + 1).padStart(2, '0')}</span><span className="stop-name">{stop.name}</span><span className="stop-region">{stop.region.split(' · ')[0]}</span><span className="stop-time">{time(timing.departure + fractions[i] * (timing.arrival - timing.departure))}</span></button></li>)}</ol></section>
-      <footer><p>Inspired by Valmiki's Ramayana. Made for the wonder of the journey.</p><p>The route uses traditional modern identifications, not a claim of historical certainty. Deepavali's homecoming association is a living tradition; the epic does not date this flight to Deepavali.</p><a href="https://www.valmikiramayan.net/" target="_blank" rel="noreferrer">Explore the Ramayana text ↗</a></footer>
+      <footer><p>Inspired by Valmiki's Ramayana. Made for the wonder of the journey.</p><p>The route uses traditional modern identifications, not a claim of historical certainty. Deepavali's homecoming association is a living tradition; the epic does not date this flight to Deepavali.</p><a href="https://en.wikipedia.org/wiki/Ramayana" target="_blank" rel="noreferrer">Learn about the Ramayana ↗</a></footer>
     </main><Story index={story} onClose={() => setStory(null)} />
   </>;
 }
