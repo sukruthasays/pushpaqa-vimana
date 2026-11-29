@@ -23,8 +23,11 @@ function loadWidgetApi() {
 }
 
 // The SoundCloud player is only embedded after the visitor opts in.
-export function Soundscape({ quiet = false }) {
-  const [enabled, setEnabled] = useState(false);
+// Pass `enabled` and `onEnabledChange` to control playback from outside (e.g. Play Journey).
+export function Soundscape({ quiet = false, enabled: controlled, onEnabledChange }) {
+  const [uncontrolled, setUncontrolled] = useState(false);
+  const enabled = controlled ?? uncontrolled;
+  const setEnabled = value => { const next = typeof value === 'function' ? value(enabled) : value; setUncontrolled(next); onEnabledChange?.(next); };
   const [volume, setVolume] = useState(25);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
