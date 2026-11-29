@@ -1,0 +1,58 @@
+/* Phone layout. Loaded last so it overrides the base styles; desktop is untouched. */
+@media (max-width: 650px) {
+  /* Put the journey controls right under the map so you can watch the Vimana while you play or scrub. */
+  main { display: flex; flex-direction: column; padding: 0 16px; }
+  .intro { order: 1; }
+  .tracker { display: contents; }
+  .map-shell { order: 2; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+  .year-timeline { order: 3; display: flex; flex-direction: column; }
+  /* Within the timeline, keep the slider and Play right after the heading; the explainer follows. */
+  .year-timeline > p:not(.calendar-note) { order: 1; margin-top: 18px; }
+  .year-timeline .calendar-note { order: 2; }
+  .flight-panel { order: 4; background: #15242c; border: 1px solid var(--line); border-radius: 5px; padding: 22px 18px; }
+  .festival { order: 5; }
+  .journey { order: 6; }
+  footer { order: 7; padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+
+  .map-shell, #map { height: min(62svh, 470px); min-height: 340px; }
+
+  /* Readable type: nothing below 11px. */
+  body { -webkit-text-size-adjust: 100%; }
+  .eyebrow, .clock-block .eyebrow, .flight-panel .eyebrow, .section-heading .eyebrow { font-size: 11px; letter-spacing: 1.6px; }
+  .edition { font-size: 10px; padding: 8px 10px; }
+  .brand small { font-size: 11px; }
+  .clock-block { white-space: normal; grid-template-columns: auto minmax(0, 1fr); }
+  #mode-label { font-size: 10px; }
+  .intro-copy { font-size: 14px; }
+  #clock { font-size: 26px; }
+  .map-caption { font-size: 12px; }
+  .map-key, .map-key small { font-size: 11px; }
+  .map-fit { font-size: 12px; min-height: 44px; }
+  .leaflet-control-attribution { font-size: 10px !important; }
+  .destination > span, .arrival > span, .metrics span { font-size: 11px; letter-spacing: 1px; }
+  .destination p, .flight-description { font-size: 14px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .metrics > div:first-child { grid-column: 1 / -1; }
+  .arrival small, .metrics i { font-size: 12px; }
+  .metrics small, .metric-note, .terrain, .passengers { font-size: 12px; }
+  .stop-region { font-size: 11px; }
+  .stop-time { font-size: 12px; }
+  .festival p, .year-timeline > p { font-size: 14px; }
+  .year-timeline .calendar-note, #schedule-note { font-size: 12px; }
+  .timeline-label, .timeline-endpoints { font-size: 13px; }
+  footer, .narration small { font-size: 12px; }
+
+  /* Comfortable tap targets. */
+  .mode-buttons button { min-height: 44px; font-size: 13px; }
+  .timeline-play, .festival button { width: 100%; min-height: 48px; font-size: 15px; }
+  .passengers summary { padding: 12px 0; }
+  /* iOS zooms the page when a form control under 16px is focused. */
+  .timeline-heading select { font-size: 16px; }
+
+  .festival { gap: 16px; }
+  .festival > div { padding: 22px 18px; }
+  .stop-name { font-size: 22px; }
+  #stops button { padding: 14px; }
+  dialog { padding: 28px 20px; max-height: 85svh; overflow-y: auto; }
+  dialog h2 { font-size: 34px; }
+}

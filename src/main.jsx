@@ -10,6 +10,7 @@ import './timeline.css';
 import marigoldUrl from './marigold.svg';
 import { Community, Narration } from './festival.jsx';
 import './festival.css';
+import './mobile.css';
 
 const indiaDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 const time = n => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }).format(n);
@@ -21,7 +22,7 @@ function FlightMap({ progress, status, onStory, flowers, diya }) {
   const openStory = useEffectEvent(onStory);
 
   useEffect(() => {
-    const map = L.map(container.current, { zoomControl: false, scrollWheelZoom: false });
+    const map = L.map(container.current, { zoomControl: false, scrollWheelZoom: false, dragging: !L.Browser.mobile });
     L.control.zoom({ position: 'topright' }).addTo(map);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>', maxZoom: 19,
