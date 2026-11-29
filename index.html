@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101c23" />
+    <meta name="description" content="Follow the Pushpaka Vimana from Lanka to Ayodhya: a live, story-filled journey home, arriving at sunset." />
+    <title>Pushpaqa | A Journey Home</title>
+  </head>
+  <body>
+    <a class="skip" href="#journey">Skip to journey stops</a>
+    <header>
+      <a class="brand" href="./"><span class="brand-symbol" aria-hidden="true">✧</span><span>PUSHPAQA<small>THE JOURNEY HOME</small></span></a>
+      <div class="header-note">An epic journey. A million lights.</div>
+      <span class="edition">A RAMAYANA JOURNEY</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow">FROM LANKA TO THE CITY OF LIGHT</p><h1>Every light leads <em>home.</em></h1><p class="intro-copy">Follow the Pushpaka Vimana as Rama, Sita, and Lakshmana return to Ayodhya.</p></div>
+        <div class="clock-block"><span class="eyebrow">INDIA STANDARD TIME</span><time id="clock"></time><span id="mode-label">LIVE CLOCK · DAILY REHEARSAL</span></div>
+      </section>
+      <section class="tracker" aria-label="Flight tracker">
+        <div class="map-shell"><div id="map" aria-label="Map of the journey from Sri Lanka to Ayodhya"></div>
+          <div class="map-caption"><span class="live-dot"></span><span id="flight-status">Preparing the journey</span></div>
+          <button id="fit-map" class="map-fit">Show full route</button>
+          <div class="map-key"><span></span> THE PATH HOME <small>Modern geographic interpretation</small></div>
+        </div>
+        <aside class="flight-panel">
+          <p class="eyebrow">THE CELESTIAL FLIGHT</p><div class="flight-heading"><h2>Pushpaka Vimana</h2><span class="flight-badge">PV 001</span></div>
+          <p class="flight-description">Carrying hope, heading home.</p>
+          <div class="destination"><span id="leg-label">NEXT DESTINATION</span><h3 id="next-stop"></h3><p id="next-detail"></p></div>
+          <div class="arrival"><span>AYODHYA ARRIVAL · SUNSET</span><strong id="arrival-time"></strong><small id="countdown"></small></div>
+          <div class="metrics"><div><span>DIYAS LIT</span><strong id="diyas">0</strong><small>A little more light with every mile</small></div><div><span>ALTITUDE</span><strong id="altitude">0 <i>yojanas</i></strong></div><div><span>CRUISING SPEED</span><strong id="speed">Mind-speed</strong></div></div>
+          <p class="metric-note">A little imagination: diya counts, altitude, and mind-speed are playful, symbolic metrics.</p>
+        </aside>
+      </section>
+      <section class="controls" aria-label="Journey controls">
+        <div class="mode-buttons"><button id="live" class="active" aria-pressed="true">Live clock</button><button id="replay" aria-pressed="false">Explore the journey</button></div>
+        <label class="date-label">Flight date <input id="flight-date" type="date" required /></label>
+        <p id="schedule-note">Daily rehearsal. Choose your local Deepavali date for the celebration.</p>
+        <div id="replay-controls" hidden><label for="progress">Journey position</label><input id="progress" type="range" min="0" max="1000" value="0" /><button id="play">Play replay</button></div>
+      </section>
+      <section id="journey" class="journey"><div class="section-heading"><div><p class="eyebrow">A ROUTE WOVEN WITH STORIES</p><h2>Seven stops. One homecoming.</h2></div><p>Select a stop to discover its story.</p></div><ol id="stops"></ol></section>
+      <footer><p>Inspired by Valmiki's Ramayana. Made for the wonder of the journey.</p><p>The route uses traditional modern identifications, not a claim of historical certainty. Deepavali's homecoming association is a living tradition; the epic does not date this flight to Deepavali.</p><a href="https://www.valmikiramayan.net/" target="_blank" rel="noreferrer">Explore the Ramayana text ↗</a></footer>
+    </main>
+    <dialog id="story"><button id="close-story" aria-label="Close story">×</button><p class="eyebrow" id="story-region"></p><h2 id="story-title"></h2><p id="story-text"></p><h3>A sense of place</h3><p id="story-culture"></p><p class="source-note" id="story-source"></p><a href="https://www.valmikiramayan.net/" target="_blank" rel="noreferrer">Read the epic ↗</a></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
