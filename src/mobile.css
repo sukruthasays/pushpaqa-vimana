@@ -34,7 +34,7 @@
   .metrics { grid-template-columns: 1fr 1fr; }
   .metrics > div:first-child { grid-column: 1 / -1; }
   .arrival small, .metrics i { font-size: 12px; }
-  .metrics small, .metric-note, .terrain, .passengers { font-size: 12px; }
+  .metrics small, .metric-note, .terrain { font-size: 12px; }
   .stop-region { font-size: 11px; }
   .stop-time { font-size: 12px; }
   .festival p, .year-timeline > p { font-size: 14px; }
@@ -45,7 +45,6 @@
   /* Comfortable tap targets. */
   .mode-buttons button { min-height: 44px; font-size: 13px; }
   .timeline-play, .festival button { width: 100%; min-height: 48px; font-size: 15px; }
-  .passengers summary { padding: 12px 0; }
   /* iOS zooms the page when a form control under 16px is focused. */
   .timeline-heading select { font-size: 16px; }
 

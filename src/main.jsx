@@ -9,8 +9,10 @@ import { Timeline } from './Timeline.jsx';
 import './timeline.css';
 import marigoldUrl from './marigold.svg';
 import { Community, Narration } from './festival.jsx';
+import { Manifest } from './manifest.jsx';
 import './festival.css';
 import './messenger.css';
+import './manifest.css';
 import './mobile.css';
 
 const indiaDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -249,7 +251,7 @@ function App() {
           <div className="metrics"><div><span>DISTANCE TO AYODHYA</span><strong>{Math.ceil(totalDistance * (1 - covered)).toLocaleString('en-IN')} <i>km</i></strong><small>Remaining along our interpretive route</small></div><div><span>ALTITUDE</span><strong>{raw <= 0 || arrived ? '0' : (holding ? 0.5 : 2 + Math.sin(covered * Math.PI) * 6).toFixed(1)} <i>yojanas</i></strong></div><div><span>CRUISING SPEED</span><strong>{raw <= 0 ? 'At rest' : arrived ? 'Home at last' : holding ? 'Hovering' : 'Speed of thought'}</strong></div></div>
           <p className="terrain">{arrived ? 'On the ground in Ayodhya' : holding ? 'Above Bharadvaja’s ashram, at the meeting of rivers' : leg === 3 ? 'Above the Vindhya region' : terrain}</p>
           <BharataAlert scout={scout} timing={timing} onStory={() => setStory('messenger')} />
-          <details className="passengers"><summary>Passenger manifest · 6 featured companions</summary><p>Rama, Sita, Lakshmana, Vibhishana, Sugriva, and Hanuman</p><small>A storytelling roster, not an exhaustive live manifest. Hanuman travels ahead to announce Rama's return.</small></details><p className="metric-note">Altitude and speed are imaginative. Distance follows the modern mapped route, not a historical measurement.</p>
+          <Manifest scout={scout} /><p className="metric-note">Altitude and speed are imaginative. Distance follows the modern mapped route, not a historical measurement.</p>
         </aside>
       </section>
       <section className="festival" aria-label="Festival activities"><Community onLight={() => setDiya({ coords: position(progress, span).coords, id: Date.now() })} /><div className="festival-actions"><p className="eyebrow">A CELESTIAL CELEBRATION</p><h2>Let joy take flight.</h2><button onClick={() => setFlowers({ coords: position(progress, span).coords, id: Date.now() })}>Pushpa Vrishti · Shower flowers</button><p>Marigold and jasmine petals fall over the Vimana's current location.</p></div></section>

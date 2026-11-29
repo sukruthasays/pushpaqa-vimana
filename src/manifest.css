@@ -1,0 +1,42 @@
+/* "Who's On Board?" interactive manifest */
+.manifest { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.manifest .eyebrow { margin-bottom: 4px; }
+.manifest-hint { font-size: 10px; color: var(--muted); margin: 0 0 12px; }
+.manifest-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.passenger { width: 100%; min-height: 48px; display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; padding: 6px 8px; background: #1b2e36; color: #eee8dc; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; font: inherit; }
+.passenger:hover { border-color: #8f7a55; }
+.passenger.open { border-color: var(--gold); background: #24363c; }
+.passenger:focus-visible, .passenger-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.passenger .passenger-glyph { grid-row: 1 / 3; }
+.passenger-glyph { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #3b3222; color: var(--gold); border: 1px solid #8f7a55; font-size: 13px; line-height: 1; }
+.passenger-name { font-size: 11px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.passenger-status { font-size: 9px; color: #8fd18f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.passenger.away { border-style: dashed; border-color: #a0703a; }
+.passenger.away .passenger-glyph { background: #3d2814; border-color: #ff9d3c; color: #ffc27a; }
+.passenger.away .passenger-status { color: #ffc27a; }
+
+.passenger-card { margin-top: 10px; padding: 14px; background: #1f3138; border: 1px solid #8f7a55; border-radius: 4px; animation: card-in .18s ease-out; }
+.passenger-card[hidden] { display: none; }
+.passenger-card-head { display: flex; align-items: center; gap: 10px; }
+.passenger-card-head .passenger-glyph { width: 38px; height: 38px; font-size: 16px; flex-shrink: 0; }
+.passenger-card-head > div { flex: 1; min-width: 0; }
+.passenger-card h4 { margin: 0; font: 400 24px 'Cormorant Garamond', Georgia, serif; color: var(--gold); }
+.passenger-card-head small { font-size: 10px; color: var(--muted); letter-spacing: .5px; }
+.passenger-close { align-self: flex-start; min-width: 36px; min-height: 36px; background: transparent; border: 0; color: var(--gold); font-size: 22px; line-height: 1; cursor: pointer; }
+.passenger-card h5 { margin: 14px 0 4px; font-size: 9px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.passenger-card p { margin: 0; font-size: 11px; line-height: 1.65; color: #d6dcdc; }
+.passenger-card .passenger-away { margin-top: 10px; padding: 8px 10px; border-left: 2px solid #ff9d3c; background: #ff9d3c14; color: #ffc27a; }
+.passenger-source { display: block; margin-top: 12px; font-size: 9px; color: var(--muted); }
+.manifest-note { display: block; margin-top: 10px; font-size: 9px; line-height: 1.6; color: var(--muted); }
+@keyframes card-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .passenger-card { animation: none; } }
+
+@media (max-width: 650px) {
+  .manifest-hint, .manifest-note, .passenger-source, .passenger-card-head small { font-size: 12px; }
+  .passenger { min-height: 56px; }
+  .passenger-name { font-size: 14px; }
+  .passenger-status { font-size: 11px; }
+  .passenger-card p { font-size: 14px; }
+  .passenger-card h5 { font-size: 11px; }
+  .passenger-close { min-width: 44px; min-height: 44px; }
+}
