@@ -8,7 +8,7 @@ import { festivalSchedule, formatJourneyDate, supportedYears } from './calendar.
 import { Timeline } from './Timeline.jsx';
 import './timeline.css';
 import marigoldUrl from './marigold.svg';
-import { Community, Narration, Soundscape } from './festival.jsx';
+import { Community, Narration } from './festival.jsx';
 import './festival.css';
 
 const indiaDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -116,7 +116,6 @@ function App() {
   const [mode, setMode] = useState('live');
   const [replay, setReplay] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [music, setMusic] = useState(false);
   const [story, setStory] = useState(null);
   const [flowers, setFlowers] = useState(null);
   const [diya, setDiya] = useState(null);
@@ -177,12 +176,12 @@ function App() {
           <details className="passengers"><summary>Passenger manifest · 6 featured companions</summary><p>Rama, Sita, Lakshmana, Vibhishana, Sugriva, and Hanuman</p><small>A storytelling roster, not an exhaustive live manifest. Hanuman travels ahead to announce Rama's return.</small></details><p className="metric-note">Altitude and speed are imaginative. Distance follows the modern mapped route, not a historical measurement.</p>
         </aside>
       </section>
-      <section className="festival" aria-label="Festival activities"><Community onLight={() => setDiya({ coords: position(progress).coords, id: Date.now() })} /><div className="festival-actions"><p className="eyebrow">A CELESTIAL CELEBRATION</p><h2>Let joy take flight.</h2><button onClick={() => setFlowers({ coords: position(progress).coords, id: Date.now() })}>Pushpa Vrishti · Shower flowers</button><p>Marigold and jasmine petals fall over the Vimana's current location.</p><Soundscape terrain={terrain} quiet={story !== null} enabled={music} onEnabledChange={setMusic} /></div></section>
+      <section className="festival" aria-label="Festival activities"><Community onLight={() => setDiya({ coords: position(progress).coords, id: Date.now() })} /><div className="festival-actions"><p className="eyebrow">A CELESTIAL CELEBRATION</p><h2>Let joy take flight.</h2><button onClick={() => setFlowers({ coords: position(progress).coords, id: Date.now() })}>Pushpa Vrishti · Shower flowers</button><p>Marigold and jasmine petals fall over the Vimana's current location.</p></div></section>
       <Timeline year={year} timing={timing} progress={progress} mode={mode} playing={playing}
         onYear={value => { resetMilestones(); setStory(null); setPlaying(false); setYear(value); setReplay(0); setMode('replay'); }}
         onScrub={value => { resetMilestones(); setStory(null); setPlaying(false); setMode('replay'); setReplay(value); }}
         onMode={changeMode}
-        onPlay={() => { resetMilestones(); setMode('replay'); if (mode === 'live' || replay >= 1) setReplay(0); if (!playing) setMusic(true); setPlaying(!playing); }} />
+        onPlay={() => { resetMilestones(); setMode('replay'); if (mode === 'live' || replay >= 1) setReplay(0); setPlaying(!playing); }} />
       <section id="journey" className="journey"><div className="section-heading"><div><p className="eyebrow">A ROUTE WOVEN WITH STORIES</p><h2>Seven stops. One homecoming.</h2></div><p>Select a stop to discover its story.</p></div><ol id="stops">{stops.map((stop, i) => <li key={stop.name} className={[progress >= fractions[i] ? 'visited' : '', (arrived ? i === stops.length - 1 : i === leg) ? 'current' : ''].join(' ')}><button onClick={() => setStory(i)}><span className="stop-number">{String(i + 1).padStart(2, '0')}</span><span className="stop-name">{stop.name}</span><span className="stop-region">{stop.region.split(' · ')[0]}</span><span className="stop-time">{time(timing.departure + fractions[i] * (timing.arrival - timing.departure))}</span></button></li>)}</ol></section>
       <footer><p>Inspired by Valmiki's Ramayana. Made for the wonder of the journey.</p><p>The route uses traditional modern identifications, not a claim of historical certainty. Deepavali's homecoming association is a living tradition; the epic does not date this flight to Deepavali.</p><a href="https://en.wikipedia.org/wiki/Ramayana" target="_blank" rel="noreferrer">Learn about the Ramayana ↗</a></footer>
     </main><Story index={story} onClose={() => setStory(null)} />
