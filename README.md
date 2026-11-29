@@ -61,7 +61,7 @@ The telemetry panel shows route distance remaining, symbolic altitude and speed,
 
 On the final approach (98.5% of the journey), lamps spread around Ayodhya on the map. Replay can preview the celebration. Flower showers use the Vimana's coordinates at the moment of the click. Personal lamp markers remain for 30 seconds and flower showers for 3.5 seconds; these visual markers are not persisted or broadcast to other visitors. Both effects respect reduced-motion preferences.
 
-Music is [Shiv Kailash (Live in Mumbai)](https://soundcloud.com/rishabsmusic/shiv-kailash-live-in-mumbai-rishab-rikhiram-sharma) by Rishab Rikhiram Sharma, played through SoundCloud's embedded widget. The track is streamed from SoundCloud, not bundled with the app. Playback is opt-in: the SoundCloud player and its script load only after the visitor presses play. It has volume and stop controls and pauses while story cards are open.
+Music is [Kautilya (Tour Version)](https://soundcloud.com/rishabsmusic/kaultilya-tour-version) by Rishab Rikhiram Sharma, played through SoundCloud's embedded widget. The track is streamed from SoundCloud, not bundled with the app. Playback is opt-in: the SoundCloud player and its script load only after the visitor presses play. It has volume and stop controls and pauses while story cards are open.
 
 ## Community counter setup
 

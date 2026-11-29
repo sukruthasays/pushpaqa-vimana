@@ -16,9 +16,9 @@ test('sitar music is opt-in: no SoundCloud embed until play is pressed', () => {
   assert.match(html, /Play sitar music/);
   assert.doesNotMatch(html, /<iframe/);
   assert.match(html, /Sitar music volume/);
-  assert.match(html, /Shiv Kailash \(Live in Mumbai\)/);
+  assert.match(html, /Kautilya \(Tour Version\)/);
   assert.match(html, /Rishab Rikhiram Sharma/);
-  assert.match(html, /href="https:\/\/soundcloud\.com\/rishabsmusic\/shiv-kailash-live-in-mumbai-rishab-rikhiram-sharma"/);
+  assert.match(html, /href="https:\/\/soundcloud\.com\/rishabsmusic\/kaultilya-tour-version"/);
 });
 
 test('narration requires an explicit click and identifies paraphrased content', () => {

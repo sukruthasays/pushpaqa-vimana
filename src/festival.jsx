@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
 export const TRACK = {
-  title: 'Shiv Kailash (Live in Mumbai)',
+  title: 'Kautilya (Tour Version)',
   artist: 'Rishab Rikhiram Sharma',
-  url: 'https://soundcloud.com/rishabsmusic/shiv-kailash-live-in-mumbai-rishab-rikhiram-sharma',
+  url: 'https://soundcloud.com/rishabsmusic/kaultilya-tour-version',
+  artistUrl: 'https://soundcloud.com/rishabsmusic',
+  api: 'https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A1939212788',
 };
-const embedUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(TRACK.url)}&auto_play=true&visual=false&show_comments=false&show_reposts=false&show_teaser=false&hide_related=true`;
+const embedUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(TRACK.api)}&auto_play=true&visual=false&show_comments=false&show_reposts=false&show_teaser=false&hide_related=true`;
 
 let widgetApi;
 function loadWidgetApi() {
@@ -54,7 +56,7 @@ export function Soundscape({ quiet = false }) {
     <button aria-pressed={enabled} onClick={toggle}>{enabled ? 'Stop sitar music' : 'Play sitar music'}</button>
     <label>Volume <input aria-label="Sitar music volume" type="range" min="0" max="100" value={volume} onChange={event => setVolume(Number(event.target.value))} /></label>
     {enabled && <iframe ref={frame} className="soundcloud-player" title={`${TRACK.title} by ${TRACK.artist} on SoundCloud`} src={embedUrl} height="166" allow="autoplay; encrypted-media" loading="eager" />}
-    <small><a href={TRACK.url} target="_blank" rel="noreferrer">{TRACK.title}</a> · {TRACK.artist}, via SoundCloud. Loads from SoundCloud only after you press play. Pauses while story cards are open.</small>
+    <small><a href={TRACK.url} target="_blank" rel="noreferrer">{TRACK.title}</a> · <a href={TRACK.artistUrl} target="_blank" rel="noreferrer">{TRACK.artist}</a>, via SoundCloud. Loads from SoundCloud only after you press play. Pauses while story cards are open.</small>
     <small role="status">{status}</small>
   </div>;
 }
