@@ -46,13 +46,18 @@ export function Soundscape({ quiet = false, enabled: controlled, onEnabledChange
       player.bind(SC.Widget.Events.PAUSE, () => { if (active) setPlaying(false); });
       player.bind(SC.Widget.Events.FINISH, () => { if (active) setPlaying(false); });
     }).catch(() => { if (active) { setError('SoundCloud could not load. Please try again later.'); setEnabled(false); } });
-    return () => { active = false; widget.current?.pause(); widget.current = null; setReady(false); setPlaying(false); };
+    // Removing the iframe stops playback. Don't call the widget here: by the time this
+    // cleanup runs the iframe is already detached and widget calls throw, crashing the app.
+    return () => { active = false; widget.current = null; setReady(false); setPlaying(false); };
   }, [enabled]);
-  useEffect(() => { if (ready) widget.current?.setVolume(volume); }, [volume, ready]);
+  useEffect(() => { if (ready) send(player => player.setVolume(volume)); }, [volume, ready]);
   useEffect(() => {
-    if (!ready) return;
-    if (quiet) widget.current?.pause(); else widget.current?.play();
+    if (ready) send(player => quiet ? player.pause() : player.play());
   }, [quiet, ready]);
+  function send(command) {
+    if (!widget.current || !frame.current?.isConnected) return;
+    try { command(widget.current); } catch { /* Player went away mid-call; nothing left to control. */ }
+  }
   function toggle() { setError(''); setEnabled(value => !value); }
   const status = error || (enabled && quiet ? 'Music paused for story.' : enabled && ready && !playing ? 'If the track does not start, press play in the SoundCloud player.' : '');
   return <div className="soundscape">
