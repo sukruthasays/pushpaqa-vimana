@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="petal"><stop stop-color="#ffdb43"/><stop offset=".65" stop-color="#ffa51c"/><stop offset="1" stop-color="#e87509"/></radialGradient>
+    <radialGradient id="heart"><stop stop-color="#ffdc43"/><stop offset="1" stop-color="#ef900e"/></radialGradient>
+    <path id="ruffle" d="M50 51C33 40 29 20 35 13Q39 7 43 12Q46 3 50 10Q56 3 59 12Q65 8 67 16C71 30 61 43 50 51Z" fill="url(#petal)" stroke="#d8730a" stroke-width="1.2"/>
+  </defs>
+  <g>
+    <use href="#ruffle"/><use href="#ruffle" transform="rotate(30 50 50)"/><use href="#ruffle" transform="rotate(60 50 50)"/><use href="#ruffle" transform="rotate(90 50 50)"/><use href="#ruffle" transform="rotate(120 50 50)"/><use href="#ruffle" transform="rotate(150 50 50)"/><use href="#ruffle" transform="rotate(180 50 50)"/><use href="#ruffle" transform="rotate(210 50 50)"/><use href="#ruffle" transform="rotate(240 50 50)"/><use href="#ruffle" transform="rotate(270 50 50)"/><use href="#ruffle" transform="rotate(300 50 50)"/><use href="#ruffle" transform="rotate(330 50 50)"/>
+  </g>
+  <g transform="translate(15 15) scale(.7) rotate(15 50 50)">
+    <use href="#ruffle"/><use href="#ruffle" transform="rotate(45 50 50)"/><use href="#ruffle" transform="rotate(90 50 50)"/><use href="#ruffle" transform="rotate(135 50 50)"/><use href="#ruffle" transform="rotate(180 50 50)"/><use href="#ruffle" transform="rotate(225 50 50)"/><use href="#ruffle" transform="rotate(270 50 50)"/><use href="#ruffle" transform="rotate(315 50 50)"/>
+  </g>
+  <circle cx="50" cy="50" r="15" fill="url(#heart)" stroke="#ed9410"/>
+  <path d="M42 45Q49 36 54 45Q64 43 57 51Q61 60 51 57Q43 64 44 54Q35 52 42 45Z" fill="#ffd044" stroke="#e89514" stroke-width="1.5"/>
+</svg>

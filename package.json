@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build", "test": "node --test", "preview": "vite preview --host 127.0.0.1" },
-  "dependencies": { "leaflet": "^1.9.4", "suncalc": "^1.9.0" },
-  "devDependencies": { "vite": "^6.4.1" }
+  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build", "test": "bun test", "preview": "vite preview --host 127.0.0.1" },
+  "dependencies": { "leaflet": "^1.9.4", "suncalc": "^1.9.0", "react": "^19.2.0", "react-dom": "^19.2.0" },
+  "devDependencies": { "vite": "^6.4.1", "@vitejs/plugin-react": "^4.7.0" }
 }
