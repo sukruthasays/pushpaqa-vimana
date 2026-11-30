@@ -10,9 +10,12 @@ import './timeline.css';
 import marigoldUrl from './marigold.svg';
 import { Community, Narration } from './festival.jsx';
 import { Manifest } from './manifest.jsx';
+import { Shloka } from './shloka.jsx';
+import { shlokas } from './shlokas.js';
 import './festival.css';
 import './messenger.css';
 import './manifest.css';
+import './shloka.css';
 import './mobile.css';
 
 const indiaDate = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -149,6 +152,7 @@ function Story({ index, onClose }) {
     <button id="close-story" aria-label="Close story" onClick={() => dialog.current.close()}>×</button>
     <p className="eyebrow">{stop?.eyebrow ?? `RAMA'S SIGHTSEEING · ${stop?.region}`}</p><h2 id="story-title">{stop?.name}</h2>
     {stop && <Narration key={index} text={`${stop.name}. ${stop.story} ${stop.culture}`} />}<p>{stop?.story}</p>
+    {typeof index === 'number' && <Shloka verse={shlokas[index]} />}
     <h3>A sense of place</h3><p>{stop?.culture}</p><p className="source-note">Story reference: {stop?.source}</p>
     <a href="https://en.wikipedia.org/wiki/Ramayana" target="_blank" rel="noreferrer">About the epic ↗</a>
   </dialog>;

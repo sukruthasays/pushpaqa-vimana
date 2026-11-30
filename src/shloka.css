@@ -1,0 +1,14 @@
+/* Shloka panel in story cards */
+.shloka { margin: 6px 0 22px; padding: 18px 18px 14px; background: #1f2f33; border: 1px solid #5e5239; border-left: 3px solid var(--gold); border-radius: 4px; }
+dialog .shloka h3 { margin: 0 0 12px; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; }
+dialog .shloka-sa { margin: 0; font: 400 20px/1.7 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', serif; color: #f3e2bd; }
+dialog .shloka-iast { margin: 8px 0 0; font: italic 400 16px/1.55 'Cormorant Garamond', Georgia, serif; color: #d8cdb4; }
+.shloka-sa span, .shloka-iast span { display: block; }
+dialog .shloka-meaning { margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: #c9d0d0; }
+.shloka-ref { display: block; margin-top: 10px; font-size: 10px; color: var(--muted); }
+@media (max-width: 650px) {
+  .shloka { padding: 16px 14px 12px; }
+  dialog .shloka-sa { font-size: 19px; }
+  dialog .shloka-meaning { font-size: 14px; }
+  .shloka-ref { font-size: 12px; }
+}
